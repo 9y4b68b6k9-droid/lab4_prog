@@ -75,6 +75,9 @@ def show_settings(message):
     topic = user_settings.get("topic", "не выбрана")
     bot.send_message(message.chat.id, f"Текущая тема: {topic}")
 
+@bot.message_handler(func=lambda message: True)
+def echo(message):
+    bot.send_message(message.chat.id, "Я не понимаю. Используй /fact для факта или /set_topic для выбора темы.")
 if __name__ == "__main__":
     print("Бот запущен...")
     bot.infinity_polling()
