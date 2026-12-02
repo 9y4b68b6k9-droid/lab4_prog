@@ -7,16 +7,21 @@ TOKEN = "ТВОЙ_ТОКЕН_СЮДА"
 bot = telebot.TeleBot(TOKEN)
 
 SETTINGS_FILE = "settings.json"
-
 def load_settings():
     if not os.path.exists(SETTINGS_FILE):
         return {}
-    with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, IOError):
+        return {}
 
 def save_settings(settings):
-    with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
-        json.dump(settings, f, ensure_ascii=False, indent=4)
+    try:
+        with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
+            json.dump(settings, f, ensure_ascii=False, indent=4)
+    except IOError as e:
+        print(f"Ошибка сохранения настроек: {e}")
 
 def get_random_fact():
     url = "https://uselessfacts.jsph.pl/api/v2/facts/random"
