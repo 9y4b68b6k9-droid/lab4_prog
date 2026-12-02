@@ -35,8 +35,14 @@ def get_random_fact():
 
 @bot.message_handler(commands=['start'])
 def start(message):
-    bot.send_message(message.chat.id, "Привет! Я бот с интересными фактами. Напиши /fact.")
-
+    bot.send_message(
+        message.chat.id,
+        "Привет! Я бот с интересными фактами.\n"
+        "Доступные команды:\n"
+        "/fact — получить случайный факт\n"
+        "/set_topic — выбрать тему\n"
+        "/settings — посмотреть текущие настройки"
+    )
 @bot.message_handler(commands=['fact'])
 def fact(message):
     fact_text = get_random_fact()
