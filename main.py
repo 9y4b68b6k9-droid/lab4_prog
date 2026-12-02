@@ -38,9 +38,16 @@ def fact(message):
     bot.send_message(message.chat.id, fact_text)
 
 @bot.message_handler(commands=['set_topic'])
-def set_topic(message):
-    bot.send_message(message.chat.id, "Напиши тему (например, космос):")
-    bot.register_next_step_handler(message, save_topic)
+def save_topic(message):
+    topic = message.text.strip()
+    if not topic:
+        bot.send_message(message.chat.id, "Тема не может быть пустой. Попробуй ещё раз: /set_topic")
+        return
+    settings = load_settings()
+    chat_id = str(message.chat.id)
+    settings[chat_id] = {"topic": topic.lower()}
+    save_settings(settings)
+    bot.send_message(message.chat.id, f"Тема сохранена: {topic}")
 
 def save_topic(message):
     settings = load_settings()
